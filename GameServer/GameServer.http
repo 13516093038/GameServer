@@ -1,0 +1,26 @@
+# =============================================================================
+# GameServer.http — Rider 内置的 HTTP 测试文件
+#
+# 作用：不用写 Unity 客户端，直接在 Rider 里点 Run 就能测注册/登录接口。
+# 变量 @GameServer_HostAddress 要和 launchSettings.json 里的端口一致。
+# =============================================================================
+
+@GameServer_HostAddress = http://localhost:5073
+
+### 注册新用户
+POST {{GameServer_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "player1",
+  "password": "123456"
+}
+
+### 登录（返回的 token 可用于 WebSocket 连接）
+POST {{GameServer_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "player1",
+  "password": "123456"
+}
